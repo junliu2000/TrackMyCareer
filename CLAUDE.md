@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Track My Career is a personal job-application tracking portal (single-user, login required). It stores jobs, companies, interview rounds, and running notes so the user can keep track of what they've applied to, application status, deadlines, and interview history. Full requirements and data model live in `project-scope.md` — read it before starting implementation work.
 
-Current state: scaffold + JWT auth. Entities, repositories, DB schema, and a working login flow exist; there is no other business logic or REST controllers yet beyond auth.
+Current state: scaffold + JWT auth + dashboard. Entities, repositories, DB schema, login, and a read-only dashboard summary endpoint exist. There is no job/company/interview/note CRUD yet — all `jobs`/`company` rows currently have to be inserted by hand (e.g. via `docker exec ... psql`).
 
 ## Commands
 
@@ -46,6 +46,7 @@ npx shadcn@latest add <name>  # add a shadcn/ui component
 - `config/SecurityConfig.java` — stateless JWT auth: only `POST /api/auth/login` is `permitAll`, everything else requires a valid bearer token; unauthenticated requests get a plain `401` (custom `AuthenticationEntryPoint` — Spring's default falls back to `403`, which the frontend's Axios interceptor does *not* treat as a logout signal). Also owns CORS config (currently hardcoded to the Vite dev origin `http://localhost:5173` — update when the frontend gets a real deployment origin).
 - `config/AdminUserSeeder.java` — `CommandLineRunner` that seeds the one user account on first boot if `users` is empty.
 - `controller/AuthController.java` — `POST /api/auth/login`, `GET /api/auth/me` (the latter exists mainly as a protected smoke-test endpoint until real business endpoints exist).
+- `service/DashboardService.java` + `controller/DashboardController.java` — `GET /api/dashboard/summary`, scoped to the authenticated user (resolved via `Authentication.getName()` → `UserRepository.findByUsername`, same pattern as `UserDetailsServiceImpl`). "Total applied" = all jobs except `WISHLIST`; "upcoming deadlines" = `WISHLIST`-style not-yet-applied jobs (`appliedDate IS NULL`) with a `deadline` in the next 7 days — `deadline` is defined as "deadline to apply" per `project-scope.md`, so it's ignored once `appliedDate` is set.
 - `resources/db/migration/` — Flyway is the source of truth for schema (`spring.jpa.hibernate.ddl-auto: validate`, never `update`). Add new `V{n}__description.sql` files for schema changes; do not hand-edit `V1__init_schema.sql` after it has shipped.
 - Postgres connection config (`localhost:5432/trackmycareer`, user/pass `trackmycareer`) lives in `application.yml` and mirrors `docker-compose.yml` — keep the two in sync.
 

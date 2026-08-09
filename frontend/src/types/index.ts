@@ -46,3 +46,18 @@ export interface Note {
   createdAt: string
   jobId: number
 }
+
+export interface UpcomingDeadline {
+  jobId: number
+  jobTitle: string
+  companyName: string
+  deadline: string
+}
+
+export interface DashboardSummary {
+  totalApplied: number
+  interviews: number
+  offers: number
+  rejected: number
+  upcomingDeadlines: UpcomingDeadline[]
+}
