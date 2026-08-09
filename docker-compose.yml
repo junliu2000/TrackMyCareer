@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: trackmycareer-postgres
+    environment:
+      POSTGRES_DB: trackmycareer
+      POSTGRES_USER: trackmycareer
+      POSTGRES_PASSWORD: trackmycareer
+    ports:
+      - "5432:5432"
+    volumes:
+      - trackmycareer-postgres-data:/var/lib/postgresql/data
+
+volumes:
+  trackmycareer-postgres-data:
