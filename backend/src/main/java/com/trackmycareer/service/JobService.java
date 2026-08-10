@@ -1,5 +1,6 @@
 package com.trackmycareer.service;
 
+import com.trackmycareer.dto.JobOptionResponse;
 import com.trackmycareer.dto.JobRequest;
 import com.trackmycareer.dto.JobResponse;
 import com.trackmycareer.entity.ApplicationStatus;
@@ -11,6 +12,7 @@ import com.trackmycareer.repository.JobRepository;
 import com.trackmycareer.repository.JobSpecifications;
 import com.trackmycareer.repository.UserRepository;
 import java.time.Instant;
+import java.util.List;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.domain.Specification;
@@ -46,6 +48,14 @@ public class JobService {
         }
 
         return jobRepository.findAll(spec, pageable).map(this::toResponse);
+    }
+
+    @Transactional(readOnly = true)
+    public List<JobOptionResponse> listOptions(String username) {
+        User user = resolveUser(username);
+        return jobRepository.findByUserIdOrderByJobTitleAsc(user.getId()).stream()
+                .map(job -> new JobOptionResponse(job.getId(), job.getJobTitle(), job.getCompany().getCompanyName()))
+                .toList();
     }
 
     @Transactional

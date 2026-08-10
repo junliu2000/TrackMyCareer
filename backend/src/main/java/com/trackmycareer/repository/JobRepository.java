@@ -15,4 +15,6 @@ public interface JobRepository extends JpaRepository<Job, Long>, JpaSpecificatio
 
     List<Job> findByUserIdAndAppliedDateIsNullAndDeadlineBetweenOrderByDeadlineAsc(
             Long userId, LocalDate start, LocalDate end);
+
+    List<Job> findByUserIdOrderByJobTitleAsc(Long userId);
 }

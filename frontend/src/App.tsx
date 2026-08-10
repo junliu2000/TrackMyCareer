@@ -4,6 +4,7 @@ import { AppLayout } from '@/components/AppLayout'
 import { LoginPage } from '@/pages/LoginPage'
 import { DashboardPage } from '@/pages/DashboardPage'
 import { JobsPage } from '@/pages/JobsPage'
+import { InterviewsPage } from '@/pages/InterviewsPage'
 
 function App() {
   return (
@@ -14,6 +15,7 @@ function App() {
           <Route element={<AppLayout />}>
             <Route path="/" element={<DashboardPage />} />
             <Route path="/jobs" element={<JobsPage />} />
+            <Route path="/interviews" element={<InterviewsPage />} />
           </Route>
         </Route>
       </Routes>

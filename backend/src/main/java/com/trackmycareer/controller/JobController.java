@@ -1,10 +1,12 @@
 package com.trackmycareer.controller;
 
+import com.trackmycareer.dto.JobOptionResponse;
 import com.trackmycareer.dto.JobRequest;
 import com.trackmycareer.dto.JobResponse;
 import com.trackmycareer.entity.ApplicationStatus;
 import com.trackmycareer.service.JobService;
 import jakarta.validation.Valid;
+import java.util.List;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
@@ -37,6 +39,11 @@ public class JobController {
             @RequestParam(required = false) ApplicationStatus status,
             Pageable pageable) {
         return jobService.list(authentication.getName(), search, status, pageable);
+    }
+
+    @GetMapping("/options")
+    public List<JobOptionResponse> options(Authentication authentication) {
+        return jobService.listOptions(authentication.getName());
     }
 
     @PostMapping

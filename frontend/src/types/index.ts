@@ -52,12 +52,27 @@ export interface Page<T> {
   size: number
 }
 
-export interface Interview {
+export interface InterviewDto {
   id: number
   interviewDate: string | null
   roundName: string | null
   notes: string | null
   jobId: number
+  jobTitle: string
+  companyName: string
+}
+
+export interface InterviewFormValues {
+  jobId: string
+  interviewDate: string
+  roundName: string
+  notes: string
+}
+
+export interface JobOption {
+  id: number
+  jobTitle: string
+  companyName: string
 }
 
 export interface Note {
