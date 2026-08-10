@@ -5,8 +5,9 @@ import com.trackmycareer.entity.Job;
 import java.time.LocalDate;
 import java.util.List;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 
-public interface JobRepository extends JpaRepository<Job, Long> {
+public interface JobRepository extends JpaRepository<Job, Long>, JpaSpecificationExecutor<Job> {
 
     long countByUserIdAndAppliedStatusNot(Long userId, ApplicationStatus status);
 

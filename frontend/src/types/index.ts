@@ -15,7 +15,7 @@ export interface Company {
   updatedAt: string
 }
 
-export interface Job {
+export interface JobDto {
   id: number
   jobTitle: string
   jobDescription: string | null
@@ -26,10 +26,30 @@ export interface Job {
   jobUrl: string | null
   jobSource: string | null
   salaryRange: string | null
-  companyId: number
-  userId: number
+  companyName: string
   createdAt: string
   updatedAt: string
+}
+
+export interface JobFormValues {
+  jobTitle: string
+  companyName: string
+  appliedStatus: ApplicationStatus
+  jobDescription: string
+  coverLetter: string
+  appliedDate: string
+  deadline: string
+  jobUrl: string
+  jobSource: string
+  salaryRange: string
+}
+
+export interface Page<T> {
+  content: T[]
+  totalElements: number
+  totalPages: number
+  number: number
+  size: number
 }
 
 export interface Interview {
