@@ -38,6 +38,13 @@ public class SecurityConfig {
                     (request, response, authException) -> response.sendError(HttpServletResponse.SC_UNAUTHORIZED)))
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers("/api/auth/login").permitAll()
+                // The servlet container internally forwards to /error whenever a response's status is set via
+                // sendError() (which is how ResponseStatusExceptionResolver reports 404/409/etc.) — that forward
+                // re-enters this filter chain, but JwtAuthenticationFilter skips itself on ERROR dispatches
+                // (OncePerRequestFilter default), so the security context resets to anonymous. Without this,
+                // every non-2xx ResponseStatusException gets overwritten with a 401 by the time it reaches the
+                // client. /error itself carries no sensitive data beyond what the original response already had.
+                .requestMatchers("/error").permitAll()
                 .anyRequest().authenticated())
             .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);
         return http.build();

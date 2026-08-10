@@ -17,4 +17,6 @@ public interface JobRepository extends JpaRepository<Job, Long>, JpaSpecificatio
             Long userId, LocalDate start, LocalDate end);
 
     List<Job> findByUserIdOrderByJobTitleAsc(Long userId);
+
+    long countByCompanyId(Long companyId);
 }

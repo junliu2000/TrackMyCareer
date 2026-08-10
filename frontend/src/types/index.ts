@@ -7,12 +7,18 @@ export type ApplicationStatus =
   | 'GHOSTED'
   | 'WITHDRAWN'
 
-export interface Company {
+export interface CompanyDto {
   id: number
   companyName: string
   about: string | null
+  jobCount: number
   createdAt: string
   updatedAt: string
+}
+
+export interface CompanyFormValues {
+  companyName: string
+  about: string
 }
 
 export interface JobDto {
