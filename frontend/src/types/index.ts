@@ -75,11 +75,18 @@ export interface JobOption {
   companyName: string
 }
 
-export interface Note {
+export interface NoteDto {
   id: number
   note: string
   createdAt: string
   jobId: number
+  jobTitle: string
+  companyName: string
+}
+
+export interface NoteFormValues {
+  jobId: string
+  note: string
 }
 
 export interface UpcomingDeadline {

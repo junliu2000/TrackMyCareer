@@ -5,6 +5,7 @@ import { LoginPage } from '@/pages/LoginPage'
 import { DashboardPage } from '@/pages/DashboardPage'
 import { JobsPage } from '@/pages/JobsPage'
 import { InterviewsPage } from '@/pages/InterviewsPage'
+import { NotesPage } from '@/pages/NotesPage'
 
 function App() {
   return (
@@ -16,6 +17,7 @@ function App() {
             <Route path="/" element={<DashboardPage />} />
             <Route path="/jobs" element={<JobsPage />} />
             <Route path="/interviews" element={<InterviewsPage />} />
+            <Route path="/notes" element={<NotesPage />} />
           </Route>
         </Route>
       </Routes>

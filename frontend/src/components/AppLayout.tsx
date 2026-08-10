@@ -26,6 +26,9 @@ export function AppLayout() {
           <NavLink to="/interviews" className={navLinkClass}>
             Interviews
           </NavLink>
+          <NavLink to="/notes" className={navLinkClass}>
+            Notes
+          </NavLink>
         </nav>
         <Button variant="outline" size="sm" onClick={handleLogout}>
           Log out
