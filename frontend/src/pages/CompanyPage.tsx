@@ -104,7 +104,7 @@ export function CompanyPage() {
                   <Button variant="outline" size="sm" onClick={() => openEditDialog(company)}>
                     Edit
                   </Button>{' '}
-                  <Button variant="outline" size="sm" onClick={() => openDeleteDialog(company)}>
+                  <Button variant="destructive" size="sm" onClick={() => openDeleteDialog(company)}>
                     Delete
                   </Button>
                 </TableCell>

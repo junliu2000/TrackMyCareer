@@ -99,7 +99,7 @@ export function NotesPage() {
                   <Button variant="outline" size="sm" onClick={() => openEditDialog(note)}>
                     Edit
                   </Button>{' '}
-                  <Button variant="outline" size="sm" onClick={() => setDeleteTarget(note)}>
+                  <Button variant="destructive" size="sm" onClick={() => setDeleteTarget(note)}>
                     Delete
                   </Button>
                 </TableCell>

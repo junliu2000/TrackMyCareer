@@ -185,7 +185,7 @@ export function JobsPage() {
                   <Button variant="outline" size="sm" onClick={() => openEditDialog(job)}>
                     Edit
                   </Button>{' '}
-                  <Button variant="outline" size="sm" onClick={() => setDeleteTarget(job)}>
+                  <Button variant="destructive" size="sm" onClick={() => setDeleteTarget(job)}>
                     Delete
                   </Button>
                 </TableCell>

@@ -103,7 +103,7 @@ export function InterviewsPage() {
                   <Button variant="outline" size="sm" onClick={() => openEditDialog(interview)}>
                     Edit
                   </Button>{' '}
-                  <Button variant="outline" size="sm" onClick={() => setDeleteTarget(interview)}>
+                  <Button variant="destructive" size="sm" onClick={() => setDeleteTarget(interview)}>
                     Delete
                   </Button>
                 </TableCell>
